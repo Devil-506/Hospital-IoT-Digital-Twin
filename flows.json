@@ -1,0 +1,71 @@
+[
+  {
+    "id": "f1",
+    "type": "tab",
+    "label": "Hospital telemetry"
+  },
+  {
+    "id": "m1",
+    "type": "mqtt in",
+    "z": "f1",
+    "name": "All devices",
+    "topic": "hospital/+/+/telemetry",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "b1",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "d1",
+        "s1"
+      ]
+    ]
+  },
+  {
+    "id": "d1",
+    "type": "debug",
+    "z": "f1",
+    "name": "Telemetry",
+    "active": true,
+    "complete": "payload",
+    "x": 420,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "s1",
+    "type": "function",
+    "z": "f1",
+    "name": "Alert filter",
+    "func": "return msg.payload.alerts.length ? msg : null;",
+    "outputs": 1,
+    "x": 380,
+    "y": 140,
+    "wires": [
+      [
+        "d2"
+      ]
+    ]
+  },
+  {
+    "id": "d2",
+    "type": "debug",
+    "z": "f1",
+    "name": "Equipment alerts",
+    "active": true,
+    "complete": "payload",
+    "x": 610,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "b1",
+    "type": "mqtt-broker",
+    "name": "Local broker",
+    "broker": "broker",
+    "port": "1883",
+    "clientid": "",
+    "usetls": false
+  }
+]

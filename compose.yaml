@@ -1,0 +1,15 @@
+services:
+  broker:
+    image: eclipse-mosquitto:2
+    ports: ["127.0.0.1:1883:1883"]
+    volumes: ["./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro"]
+  node-red:
+    image: nodered/node-red:latest
+    ports: ["127.0.0.1:1880:1880"]
+    volumes: ["./flows.json:/data/flows.json"]
+    depends_on: [broker]
+  simulator:
+    build: .
+    command: ["python", "main.py", "--mqtt", "broker", "--count", "240", "--interval", "1"]
+    depends_on: [broker]
+    restart: on-failure:3
