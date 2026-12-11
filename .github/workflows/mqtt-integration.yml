@@ -1,0 +1,33 @@
+name: Local MQTT integration
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  transport:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: |
+          docker compose up -d broker
+          python - <<'PY'
+          import socket,time
+          for _ in range(30):
+              try:
+                  with socket.create_connection(("127.0.0.1",1883),1):break
+              except OSError:time.sleep(1)
+          else:raise RuntimeError("MQTT broker unavailable")
+          PY
+          mkdir -p evidence
+          python mqtt_integration.py > evidence/mqtt.json
+          python -m json.tool evidence/mqtt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mqtt-integration-evidence
+          path: evidence/
+      - if: always()
+        run: docker compose down

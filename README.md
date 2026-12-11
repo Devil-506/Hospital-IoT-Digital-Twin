@@ -73,3 +73,8 @@ flowchart LR
 ```
 
 Project-specific accent, native light/dark mode, interactive engineering evidence and JSON export. The [Browser demonstration workflow](https://github.com/Devil-506/Hospital-IoT-Digital-Twin/actions/workflows/browser.yml) generates real desktop and mobile screenshots by executing the main demo. Download the application-screenshots artifact from a successful run. Browser smoke checks are not a full usability audit.
+
+
+## V5 — Local MQTT transport integration
+
+Runs an isolated Mosquitto broker, subscribes before publishing, sends 24 synthetic telemetry samples at QoS 1, verifies exact payloads and records elapsed time. Run with docker compose up -d broker and python mqtt_integration.py. This tests actual message delivery on a local broker, not clinical hardware or live hospital telemetry.
