@@ -1,0 +1,37 @@
+{
+  "simulated_readings": 1440,
+  "injected_fault_samples": 360,
+  "missed_injected_faults": 0,
+  "false_fault_samples": 0,
+  "alerts_by_type": {
+    "overtemperature": 360,
+    "vibration": 360,
+    "battery_low": 477
+  },
+  "alerts_by_device": {
+    "pump-01": {
+      "overtemperature": 120,
+      "vibration": 120,
+      "battery_low": 159
+    },
+    "monitor-02": {
+      "overtemperature": 120,
+      "vibration": 120,
+      "battery_low": 159
+    },
+    "ventilator-03": {
+      "overtemperature": 120,
+      "vibration": 120,
+      "battery_low": 159
+    }
+  },
+  "example": {
+    "device": "pump-01",
+    "ward": "ICU",
+    "sequence": 10,
+    "temperature": 45.8,
+    "vibration": 0.937,
+    "battery": 97.5
+  },
+  "warning": "Deterministic simulator replay; not a broker transport or hardware test."
+}
