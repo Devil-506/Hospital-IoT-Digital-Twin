@@ -38,6 +38,10 @@ flowchart LR
 
 Simulator → MQTT topic hospital/{ward}/{device}/telemetry → Node-RED debug and alerts. Run docker compose up --build, then open http://localhost:1880 and import flows.json if necessary. Anonymous MQTT is confined to a local sandbox with loopback port mappings; never expose it to the internet. Grafana/InfluxDB integration is not implemented.
 
+## Compare your run with the published results
+
+Open **Engineering evidence** to inspect the saved measurements. Select **Run extended validation** to calculate a fresh set under the same conditions. The table shows both runs and their signed differences. Select **Export measurements CSV** to save the comparison. Measurements may vary by machine and library version.
+
 ## Reproduce the validation
 
 Replay 1,440 simulated readings across three devices; compare deterministic injected faults with observed alerts, including late-life battery flags. The report evaluates alert logic only, not real fault detection, network delivery or clinical alarm performance.
